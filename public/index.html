@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Jedno malo pitanje za Kseniju." />
+  <title>Hej, Ksenija ☕</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <section class="card">
+      <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+      <section class="screen active" data-screen="intro">
+        <div class="eyebrow">jedno malo pitanje</div>
+        <h1>Hej, Ksenija ☕</h1>
+        <p class="lead">Hteo sam da te pozovem na piće. Pošto bi obična poruka bila malo dosadna, napravio sam nešto malo drugačije.</p>
+        <p class="subtle">Neće trajati dugo — obećavam. 😄</p>
+        <button class="primary" type="button" data-next="question">Kreni <span>→</span></button>
+      </section>
+
+      <form id="coffeeForm">
+        <section class="screen" data-screen="question">
+          <div class="step-number">01</div>
+          <h2>Da li si raspoložena da se vidimo?</h2>
+          <p class="helper">Izaberi ono što ti najviše odgovara.</p>
+
+          <div class="choices">
+            <label class="choice">
+              <input type="radio" name="answer" value="da" required />
+              <span class="choice-dot"></span>
+              <span class="choice-copy"><strong>Da</strong><small>Možemo da se dogovorimo kad nam odgovara.</small></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="answer" value="mozda" required />
+              <span class="choice-dot"></span>
+              <span class="choice-copy"><strong>Možda</strong><small>Treba mi malo vremena da razmislim.</small></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="answer" value="ne" required />
+              <span class="choice-dot"></span>
+              <span class="choice-copy"><strong>Ne</strong><small>Potpuno je okej i poštujem odgovor.</small></span>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button class="ghost" type="button" data-back="intro">Nazad</button>
+            <button class="primary" type="button" id="answerNext" disabled>Dalje <span>→</span></button>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="plan">
+          <div class="step-number">02</div>
+          <h2>Šta bi ti najviše prijalo?</h2>
+          <p class="helper">Izaberi jednu opciju, lako se mozemo dogovoriti za ostalo</p>
+
+          <div class="mini-grid mini-grid-two">
+            <label class="mini-choice">
+              <input type="radio" name="place" value="kafa" />
+              <span>☕</span>
+              <strong>Kafa</strong>
+            </label>
+            <label class="mini-choice">
+              <input type="radio" name="place" value="pice" />
+              <span>🍷</span>
+              <strong>Piće</strong>
+            </label>
+          </div>
+
+          <div class="recommendation">
+            <span class="recommendation-icon">🍷</span>
+            <div>
+              <strong>Moja preporuka: Red Queen</strong>
+              <p>Da odemo na vino, ali slobodno predloži kafić ili restoran koji bi ti više volela.</p>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>Koji kafić ili restoran bi ti volela?</span>
+            <input type="text" name="venue" maxlength="120" placeholder="Npr. Red Queen ili neko tvoje mesto..." />
+          </label>
+
+          <label class="field">
+            <span>Kada bi ti otprilike odgovaralo?</span>
+            <select name="availability" id="availability">
+              <option value="">Izaberi...</option>
+              <option value="ovih-dana">Ovih dana</option>
+              <option value="sledece-nedelje">Sledeće nedelje</option>
+              <option value="posle-obaveza-i-ispita">Posle obaveza i ispita</option>
+              <option value="neki-drugi-put">Neki drugi put</option>
+            </select>
+          </label>
+
+          <div class="schedule-grid">
+            <label class="field">
+              <span>Koji dan ti odgovara?</span>
+              <input type="date" name="date" id="date" />
+            </label>
+
+            <label class="field">
+              <span>U koliko sati?</span>
+              <input type="time" name="time" id="time" />
+            </label>
+          </div>
+
+          <div class="actions">
+            <button class="ghost" type="button" data-back="question">Nazad</button>
+            <button class="primary" type="button" data-next="message">Dalje <span>→</span></button>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="message">
+          <div class="step-number">03</div>
+          <h2>Želiš li nešto da dodaš?</h2>
+          <p class="helper">Nije obavezno. Možeš i samo da pošalješ odgovor.</p>
+
+          <label class="field">
+            <textarea name="message" rows="6" maxlength="500" placeholder="Napiši šta god želiš..."></textarea>
+          </label>
+
+          <div class="actions">
+            <button class="ghost" type="button" id="messageBack">Nazad</button>
+            <button class="primary" type="submit" id="submitButton">Pošalji odgovor</button>
+          </div>
+          <p class="privacy-note">Odgovor ostaje privatan i vidi ga samo Stefan.</p>
+        </section>
+
+        <section class="screen" data-screen="success">
+          <div class="success-icon">✓</div>
+          <h2>Odgovor je poslat.</h2>
+          <p class="lead">Hvala ti što si izdvojila minut. ❤️</p>
+        </section>
+
+        <section class="screen" data-screen="error">
+          <div class="success-icon error-icon">!</div>
+          <h2>Nije uspelo slanje.</h2>
+          <p class="lead">Probaj još jednom ili javi Stefanu direktno.</p>
+          <button class="primary" type="button" data-back="message">Vrati se</button>
+        </section>
+      </form>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
